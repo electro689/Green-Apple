@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Apple Fashion – Kids & Ladies Wear</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              50: '#f0faf0',
+              100: '#d6f0d6',
+              200: '#aee0ae',
+              300: '#78c878',
+              400: '#4caf50',
+              500: '#2e7d32',
+              600: '#1b5e20',
+              700: '#145214',
+              800: '#0d3b0d',
+              900: '#072407',
+            },
+            blush: {
+              100: '#fde8f0',
+              200: '#f9c5d9',
+              300: '#f49fbc',
+              400: '#ec6b94',
+              500: '#e0436d',
+            },
+            cream: '#fdf6ee',
+          },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
+            fadeUp: { from: { opacity: '0', transform: 'translateY(40px)' }, to: { opacity: '1', transform: 'translateY(0)' } },
+            shimmer: { '0%': { backgroundPosition: '-200% center' }, '100%': { backgroundPosition: '200% center' } },
+            spin3d: { '0%': { transform: 'rotateY(0deg)' }, '100%': { transform: 'rotateY(360deg)' } },
+            pulse2: { '0%,100%': { transform: 'scale(1)' }, '50%': { transform: 'scale(1.08)' } },
+            slideLeft: { from: { opacity: '0', transform: 'translateX(-50px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
+            slideRight: { from: { opacity: '0', transform: 'translateX(50px)' }, to: { opacity: '1', transform: 'translateX(0)' } },
+          },
+          animation: {
+            float: 'float 4s ease-in-out infinite',
+            fadeUp: 'fadeUp 0.7s ease forwards',
+            shimmer: 'shimmer 3s linear infinite',
+            pulse2: 'pulse2 2.5s ease-in-out infinite',
+            slideLeft: 'slideLeft 0.7s ease forwards',
+            slideRight: 'slideRight 0.7s ease forwards',
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --nav-h: 72px;
+      --green: #2e7d32;
+      --blush: #e0436d;
+      --cream: #fdf6ee;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: 'DM Sans', sans-serif; }
+    .dark body { background: #0a1a0a; }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: .35;
+    }
+
+    /* ── Navbar ── */
+    #navbar { transition: all .4s ease; }
+    #navbar.scrolled {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(255,255,255,0.85) !important;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    }
+    .dark #navbar.scrolled { background: rgba(10,26,10,0.85) !important; }
+
+    /* ── Hero gradient ── */
+    .hero-bg {
+      background: linear-gradient(135deg, #f0faf0 0%, #fde8f0 40%, #fdf6ee 70%, #d6f0d6 100%);
+    }
+    .dark .hero-bg { background: linear-gradient(135deg, #0d3b0d 0%, #1a0a12 40%, #0f1a0f 70%, #071a07 100%); }
+
+    /* ── Shimmer text ── */
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--green) 0%, #78c878 30%, var(--blush) 50%, var(--green) 70%, #78c878 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* ── Blob decorations ── */
+    .blob {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      filter: blur(60px);
+      opacity: .18;
+    }
+    .dark .blob { opacity: .12; }
+
+    /* ── Glass cards ── */
+    .glass {
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .dark .glass {
+      background: rgba(20,50,20,0.5);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── Tilt cards ── */
+    .tilt-card { transform-style: preserve-3d; transition: transform .4s ease, box-shadow .4s ease; }
+    .tilt-card:hover { box-shadow: 0 24px 60px rgba(46,125,50,0.18); }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ── Stagger delays ── */
+    .d1 { transition-delay: .1s; } .d2 { transition-delay: .2s; }
+    .d3 { transition-delay: .3s; } .d4 { transition-delay: .4s; }
+    .d5 { transition-delay: .5s; } .d6 { transition-delay: .6s; }
+
+    /* ── Floating label form ── */
+    .form-group { position: relative; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 20px 16px 8px;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(46,125,50,0.25);
+      border-radius: 14px; outline: none;
+      font-family: 'DM Sans', sans-serif; font-size: 15px;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .dark .form-group input, .dark .form-group textarea, .dark .form-group select {
+      background: rgba(20,82,20,0.25); color: #d6f0d6;
+      border-color: rgba(120,200,120,0.25);
+    }
+    .form-group input:focus, .form-group textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+    }
+    .form-group label {
+      position: absolute; left: 16px; top: 14px;
+      font-size: 14px; color: #888;
+      transition: all .25s ease; pointer-events: none;
+    }
+    .form-group input:focus ~ label,
+    .form-group input:not(:placeholder-shown) ~ label,
+    .form-group textarea:focus ~ label,
+    .form-group textarea:not(:placeholder-shown) ~ label {
+      top: 6px; font-size: 11px; color: var(--green); font-weight: 600;
+    }
+
+    /* ── Testimonial carousel ── */
+    .carousel-track { display: flex; transition: transform .5s cubic-bezier(.25,.46,.45,.94); cursor: grab; }
+    .carousel-track:active { cursor: grabbing; }
+    .star { color: #f59e0b; }
+
+    /* ── Counter ── */
+    .counter-num { font-family: 'Playfair Display', serif; }
+
+    /* ── Mobile menu ── */
+    #mobile-menu { transform: translateX(100%); transition: transform .4s cubic-bezier(.25,.46,.45,.94); }
+    #mobile-menu.open { transform: translateX(0); }
+    #menu-overlay { opacity: 0; pointer-events: none; transition: opacity .4s; }
+    #menu-overlay.open { opacity: 1; pointer-events: all; }
+
+    /* ── WhatsApp button ── */
+    .wa-btn {
+      animation: pulse2 2.5s ease-in-out infinite;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    }
+
+    /* ── Section divider ── */
+    .wave-divider svg { display: block; }
+
+    /* ── Leaf decoration ── */
+    @keyframes leafSway {
+      0%,100% { transform: rotate(-8deg); }
+      50% { transform: rotate(8deg); }
+    }
+    .leaf { animation: leafSway 3s ease-in-out infinite; transform-origin: bottom center; display: inline-block; }
+
+    /* ── Product card overlay ── */
+    .product-card .overlay { opacity: 0; transition: opacity .35s ease; }
+    .product-card:hover .overlay { opacity: 1; }
+    .product-card img { transition: transform .5s ease; }
+    .product-card:hover img { transform: scale(1.07); }
+
+    /* ── CTA button ── */
+    .cta-btn {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #2e7d32, #4caf50);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .cta-btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, #4caf50, #78c878);
+      opacity: 0; transition: opacity .35s;
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(46,125,50,0.35); }
+    .cta-btn:hover::after { opacity: 1; }
+    .cta-btn span { position: relative; z-index: 1; }
+
+    .cta-outline {
+      border: 2px solid #2e7d32; color: #2e7d32;
+      transition: all .3s ease;
+    }
+    .cta-outline:hover { background: #2e7d32; color: #fff; transform: translateY(-2px); }
+    .dark .cta-outline { border-color: #78c878; color: #78c878; }
+    .dark .cta-outline:hover { background: #78c878; color: #0a1a0a; }
+
+    /* ── Smooth scroll ── */
+    html { scroll-behavior: smooth; }
+
+    /* Dark mode transition */
+    *, *::before, *::after { transition-property: background-color, border-color, color; transition-duration: .3s; }
+  </style>
+</head>
+
+<body class="bg-cream dark:bg-[#0a1a0a] text-gray-800 dark:text-gray-100 font-body">
+
+<!-- ══════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 px-6 py-4 transition-all duration-300">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-10 h-10 bg-gradient-to-br from-apple-400 to-apple-600 rounded-2xl flex items-center justify-center text-white font-display font-black text-xl shadow-lg group-hover:scale-110 transition-transform">G</div>
+      <div class="leading-tight">
+        <div class="font-display font-bold text-apple-600 dark:text-apple-300 text-base leading-none">Green Apple</div>
+        <div class="text-xs text-blush-500 font-medium tracking-wide">Fashion</div>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <li><a href="#about" class="hover:text-apple-500 transition-colors">About</a></li>
+      <li><a href="#collections" class="hover:text-apple-500 transition-colors">Collections</a></li>
+      <li><a href="#why-us" class="hover:text-apple-500 transition-colors">Why Us</a></li>
+      <li><a href="#testimonials" class="hover:text-apple-500 transition-colors">Reviews</a></li>
+      <li><a href="#contact" class="hover:text-apple-500 transition-colors">Contact</a></li>
+    </ul>
+
+    <!-- Right side -->
+    <div class="flex items-center gap-3">
+      <!-- Dark mode toggle -->
+      <button id="theme-toggle" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:scale-110 transition-transform" aria-label="Toggle dark mode">
+        <span id="sun-icon" class="hidden dark:block text-yellow-300 text-lg">☀️</span>
+        <span id="moon-icon" class="block dark:hidden text-gray-600 text-lg">🌙</span>
+      </button>
+      <!-- CTA -->
+      <a href="#contact" class="hidden md:flex cta-btn text-white px-5 py-2.5 rounded-xl text-sm font-semibold">
+        <span>Visit Store</span>
+      </a>
+      <!-- Hamburger -->
+      <button id="menu-btn" class="md:hidden w-10 h-10 glass rounded-xl flex flex-col items-center justify-center gap-1.5" aria-label="Menu">
+        <span class="block w-5 h-0.5 bg-current transition-all" id="hb1"></span>
+        <span class="block w-5 h-0.5 bg-current transition-all" id="hb2"></span>
+        <span class="block w-5 h-0.5 bg-current transition-all" id="hb3"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Overlay -->
+<div id="menu-overlay" class="fixed inset-0 bg-black/40 z-40 backdrop-blur-sm" onclick="closeMenu()"></div>
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed top-0 right-0 h-full w-72 z-50 glass dark:bg-[#0d3b0d]/90 backdrop-blur-2xl shadow-2xl p-8 pt-24">
+  <button onclick="closeMenu()" class="absolute top-5 right-5 text-2xl">✕</button>
+  <ul class="flex flex-col gap-6 text-lg font-medium">
+    <li><a href="#about" onclick="closeMenu()" class="hover:text-apple-500 transition-colors block">About</a></li>
+    <li><a href="#collections" onclick="closeMenu()" class="hover:text-apple-500 transition-colors block">Collections</a></li>
+    <li><a href="#why-us" onclick="closeMenu()" class="hover:text-apple-500 transition-colors block">Why Us</a></li>
+    <li><a href="#testimonials" onclick="closeMenu()" class="hover:text-apple-500 transition-colors block">Reviews</a></li>
+    <li><a href="#contact" onclick="closeMenu()" class="hover:text-apple-500 transition-colors block">Contact</a></li>
+    <li class="pt-4">
+      <a href="#contact" onclick="closeMenu()" class="cta-btn text-white px-6 py-3 rounded-xl text-base font-semibold block text-center"><span>Visit Store</span></a>
+    </li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero-bg relative min-h-screen flex items-center overflow-hidden pt-20">
+
+  <!-- Blobs -->
+  <div class="blob absolute -top-32 -left-32 w-[600px] h-[600px] bg-apple-300 dark:bg-apple-800"></div>
+  <div class="blob absolute -bottom-32 -right-32 w-[500px] h-[500px] bg-blush-300 dark:bg-blush-500/20"></div>
+  <div class="blob absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-apple-200 dark:bg-apple-700/40"></div>
+
+  <!-- Floating leaf ornaments -->
+  <span class="absolute top-28 right-20 text-5xl opacity-30 leaf hidden lg:block">🍃</span>
+  <span class="absolute bottom-28 left-16 text-4xl opacity-25 leaf hidden lg:block" style="animation-delay:.8s">🌿</span>
+  <span class="absolute top-40 left-[40%] text-3xl opacity-20 animate-float hidden lg:block" style="animation-delay:1.2s">🍀</span>
+
+  <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-16 items-center py-20">
+    <!-- Left -->
+    <div>
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-apple-600 dark:text-apple-300 text-sm font-semibold mb-8 reveal visible">
+        <span class="w-2 h-2 rounded-full bg-apple-400 animate-pulse"></span>
+        Pune's Favourite Fashion Destination
+      </div>
+
+      <h1 class="font-display font-black text-5xl sm:text-6xl lg:text-7xl leading-[1.05] mb-6">
+        <span class="block text-gray-900 dark:text-white reveal visible d1">Style for</span>
+        <span class="block shimmer-text reveal visible d2">Every Family</span>
+        <span class="block text-gray-900 dark:text-white reveal visible d3">Member 🍎</span>
+      </h1>
+
+      <p class="text-lg text-gray-600 dark:text-gray-300 max-w-lg mb-10 leading-relaxed reveal visible d4">
+        From colourful kids' wardrobes to elegant ladies' wear and dapper men's clothing — Green Apple Fashion brings you <strong>huge variety, great quality</strong> and a team that truly cares.
+      </p>
+
+      <div class="flex flex-wrap gap-4 reveal visible d5">
+        <a href="#collections" class="cta-btn text-white px-8 py-4 rounded-2xl text-base font-semibold shadow-lg">
+          <span>Browse Collections</span>
+        </a>
+        <a href="#contact" class="cta-outline px-8 py-4 rounded-2xl text-base font-semibold">
+          Find Our Store
+        </a>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="flex flex-wrap gap-8 mt-12 reveal visible d6">
+        <div>
+          <div class="counter-num text-3xl font-black text-apple-600 dark:text-apple-300" data-target="500">0</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Happy Customers</div>
+        </div>
+        <div class="w-px bg-gray-200 dark:bg-gray-700 h-10 self-center"></div>
+        <div>
+          <div class="counter-num text-3xl font-black text-apple-600 dark:text-apple-300" data-target="1000">0</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Styles Available</div>
+        </div>
+        <div class="w-px bg-gray-200 dark:bg-gray-700 h-10 self-center"></div>
+        <div>
+          <div class="counter-num text-3xl font-black text-apple-600 dark:text-apple-300" data-target="4">0</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mt-1">Years Serving You</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right – Floating cards -->
+    <div class="relative h-[480px] hidden lg:block">
+      <!-- Main display card -->
+      <div class="absolute top-0 right-0 w-64 h-80 glass rounded-3xl shadow-2xl animate-float flex flex-col items-center justify-center gap-4 p-6 text-center">
+        <div class="text-7xl">👗</div>
+        <div class="font-display font-bold text-xl text-apple-700 dark:text-apple-300">Ladies Wear</div>
+        <div class="text-sm text-gray-500 dark:text-gray-400">Elegant. Trendy. Yours.</div>
+        <div class="flex gap-1 text-yellow-400 text-sm">★★★★★</div>
+      </div>
+      <!-- Kids card -->
+      <div class="absolute bottom-8 left-0 w-56 h-64 glass rounded-3xl shadow-xl animate-float flex flex-col items-center justify-center gap-3 p-5 text-center" style="animation-delay:.8s">
+        <div class="text-5xl">👧</div>
+        <div class="font-display font-bold text-lg text-apple-700 dark:text-apple-300">Kids Wear</div>
+        <div class="text-xs text-gray-500 dark:text-gray-400">Playful & colourful</div>
+        <span class="px-3 py-1 bg-blush-100 dark:bg-blush-500/20 text-blush-500 text-xs rounded-full font-semibold">New Arrivals</span>
+      </div>
+      <!-- Men badge -->
+      <div class="absolute top-[45%] left-10 w-44 glass rounded-2xl shadow-lg px-4 py-3 flex items-center gap-3 animate-float" style="animation-delay:1.4s">
+        <div class="text-3xl">👔</div>
+        <div>
+          <div class="font-semibold text-sm text-apple-700 dark:text-apple-300">Men's Section</div>
+          <div class="text-xs text-gray-500">Wide variety</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="wave-divider absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 C360,100 1080,20 1440,60 L1440,80 L0,80 Z" fill="currentColor" class="text-cream dark:text-[#0a1a0a]"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ABOUT
+══════════════════════════════════════ -->
+<section id="about" class="py-28 bg-cream dark:bg-[#0a1a0a]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal-left">
+        <!-- Visual collage -->
+        <div class="relative h-[420px]">
+          <div class="absolute top-0 left-0 w-56 h-64 bg-gradient-to-br from-apple-100 to-apple-200 dark:from-apple-900/60 dark:to-apple-800/40 rounded-3xl shadow-xl flex items-center justify-center text-8xl">🛍️</div>
+          <div class="absolute bottom-0 right-0 w-60 h-56 bg-gradient-to-br from-blush-100 to-blush-200 dark:from-blush-500/20 dark:to-blush-500/10 rounded-3xl shadow-xl flex items-center justify-center text-7xl">✨</div>
+          <div class="absolute top-20 right-8 w-44 h-44 bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/30 dark:to-yellow-800/20 rounded-2xl shadow-lg flex items-center justify-center text-6xl">🌈</div>
+          <!-- Decorative ring -->
+          <div class="absolute inset-0 rounded-3xl border-2 border-dashed border-apple-200 dark:border-apple-700 opacity-50" style="margin: 20px;"></div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <span class="text-blush-500 font-semibold text-sm uppercase tracking-widest">Our Story</span>
+        <h2 class="font-display font-black text-4xl lg:text-5xl mt-3 mb-6 text-gray-900 dark:text-white leading-tight">Fashion That Fits <span class="shimmer-text">Every Life</span></h2>
+        <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-6">
+          Green Apple Fashion is Pune's go-to garment store for the whole family. We stock a diverse range of readymade garments — from breezy summer frocks for toddlers to sophisticated ethnic wear for ladies, plus smart casuals and formals for men.
+        </p>
+        <p class="text-gray-600 dark:text-gray-300 text-lg leading-relaxed mb-8">
+          Our friendly staff are always on hand to help you find the perfect fit, and our ever-refreshing collection means there's always something new to discover.
+        </p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-3xl mb-2">👨‍👩‍👧‍👦</div>
+            <div class="font-semibold text-sm text-apple-600 dark:text-apple-300">Family Wear</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-3xl mb-2">🏷️</div>
+            <div class="font-semibold text-sm text-apple-600 dark:text-apple-300">Best Prices</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-3xl mb-2">🌟</div>
+            <div class="font-semibold text-sm text-apple-600 dark:text-apple-300">Good Quality</div>
+          </div>
+          <div class="glass rounded-2xl p-5 text-center">
+            <div class="text-3xl mb-2">💬</div>
+            <div class="font-semibold text-sm text-apple-600 dark:text-apple-300">Helpful Staff</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     COLLECTIONS
+══════════════════════════════════════ -->
+<section id="collections" class="py-28 bg-white dark:bg-[#0d1a0d]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-blush-500 font-semibold text-sm uppercase tracking-widest reveal">Collections</span>
+      <h2 class="font-display font-black text-4xl lg:text-5xl mt-3 text-gray-900 dark:text-white reveal d1">Dress Every Chapter <span class="leaf">🍃</span></h2>
+      <p class="text-gray-500 dark:text-gray-400 mt-4 max-w-xl mx-auto reveal d2">From tiny tots to trendsetting ladies — we've got everyone covered with quality garments at unbeatable prices.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+      <!-- Ladies Card -->
+      <div class="tilt-card glass rounded-3xl overflow-hidden reveal d1 group cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-blush-100 to-blush-200 dark:from-blush-500/20 dark:to-blush-500/10 flex items-center justify-center relative">
+          <span class="text-8xl group-hover:scale-110 transition-transform duration-300">👗</span>
+          <div class="absolute top-4 right-4 bg-blush-400 text-white text-xs px-3 py-1 rounded-full font-semibold">Trending</div>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display font-bold text-2xl mb-2 text-gray-900 dark:text-white">Ladies Wear</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-5">Sarees, salwar suits, kurtis, western tops, dresses — a wide collection for every occasion.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Ethnic</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Western</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Casual</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Festive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kids Card -->
+      <div class="tilt-card glass rounded-3xl overflow-hidden reveal d2 group cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-yellow-50 to-orange-100 dark:from-yellow-900/20 dark:to-orange-900/20 flex items-center justify-center relative">
+          <span class="text-8xl group-hover:scale-110 transition-transform duration-300">👦</span>
+          <div class="absolute top-4 right-4 bg-orange-400 text-white text-xs px-3 py-1 rounded-full font-semibold">Kids Fave</div>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display font-bold text-2xl mb-2 text-gray-900 dark:text-white">Kids Wear</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-5">Playful, durable and comfortable clothing for boys and girls — from newborns to teens.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Infant</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Toddler</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">School</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Party</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Men Card -->
+      <div class="tilt-card glass rounded-3xl overflow-hidden reveal d3 group cursor-pointer">
+        <div class="h-56 bg-gradient-to-br from-apple-100 to-apple-200 dark:from-apple-900/40 dark:to-apple-800/30 flex items-center justify-center relative">
+          <span class="text-8xl group-hover:scale-110 transition-transform duration-300">👔</span>
+          <div class="absolute top-4 right-4 bg-apple-500 text-white text-xs px-3 py-1 rounded-full font-semibold">Classic</div>
+        </div>
+        <div class="p-7">
+          <h3 class="font-display font-bold text-2xl mb-2 text-gray-900 dark:text-white">Men's Wear</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-5">Shirts, trousers, kurtas and more — smart styles for the modern man, formal and casual.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Formal</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Casual</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Ethnic</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-apple-50 dark:bg-apple-900/30 text-apple-600 dark:text-apple-300 font-medium">Sports</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     WHY CHOOSE US
+══════════════════════════════════════ -->
+<section id="why-us" class="py-28 bg-gradient-to-br from-apple-600 to-apple-800 dark:from-apple-900 dark:to-[#071a07] relative overflow-hidden">
+  <div class="blob absolute -top-20 -right-20 w-96 h-96 bg-apple-400 dark:bg-apple-600"></div>
+  <div class="blob absolute -bottom-20 -left-20 w-80 h-80 bg-blush-300 dark:bg-blush-500/20"></div>
+
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-16">
+      <span class="text-apple-200 font-semibold text-sm uppercase tracking-widest reveal">Why Green Apple?</span>
+      <h2 class="font-display font-black text-4xl lg:text-5xl mt-3 text-white reveal d1">What Our Customers Say</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Reason 1 -->
+      <div class="glass rounded-3xl p-7 text-white reveal d1">
+        <div class="text-4xl mb-4 animate-float">👌</div>
+        <h3 class="font-display font-bold text-xl mb-2">Great Quality</h3>
+        <p class="text-apple-200 text-sm leading-relaxed">"Good quality clothes available here" — our customers keep coming back because our garments last.</p>
+      </div>
+      <!-- Reason 2 -->
+      <div class="glass rounded-3xl p-7 text-white reveal d2">
+        <div class="text-4xl mb-4 animate-float" style="animation-delay:.5s">🎨</div>
+        <h3 class="font-display font-bold text-xl mb-2">Huge Variety</h3>
+        <p class="text-apple-200 text-sm leading-relaxed">"Huge variety available" — from everyday casuals to festive favourites, we stock it all.</p>
+      </div>
+      <!-- Reason 3 -->
+      <div class="glass rounded-3xl p-7 text-white reveal d3">
+        <div class="text-4xl mb-4 animate-float" style="animation-delay:1s">🤝</div>
+        <h3 class="font-display font-bold text-xl mb-2">Helpful Staff</h3>
+        <p class="text-apple-200 text-sm leading-relaxed">"Staff is helpful" — our team goes the extra mile to make sure you leave happy and well-dressed.</p>
+      </div>
+      <!-- Reason 4 -->
+      <div class="glass rounded-3xl p-7 text-white reveal d4">
+        <div class="text-4xl mb-4 animate-float" style="animation-delay:1.5s">💰</div>
+        <h3 class="font-display font-bold text-xl mb-2">Value Pricing</h3>
+        <p class="text-apple-200 text-sm leading-relaxed">Premium quality without premium prices — stylish garments for every budget, every occasion.</p>
+      </div>
+    </div>
+
+    <!-- Animated counters -->
+    <div class="mt-16 grid sm:grid-cols-3 gap-8 text-center">
+      <div class="reveal d1">
+        <div class="counter-num text-6xl font-black text-white mb-2" data-target="500">0</div>
+        <div class="text-apple-200 uppercase tracking-widest text-sm">Happy Customers</div>
+      </div>
+      <div class="reveal d2">
+        <div class="counter-num text-6xl font-black text-white mb-2" data-target="1000">0</div>
+        <div class="text-apple-200 uppercase tracking-widest text-sm">Styles In Store</div>
+      </div>
+      <div class="reveal d3">
+        <div class="counter-num text-6xl font-black text-white mb-2" data-target="4">0</div>
+        <div class="text-apple-200 uppercase tracking-widest text-sm">Years of Trust</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════ -->
+<section id="testimonials" class="py-28 bg-cream dark:bg-[#0a1a0a] overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-blush-500 font-semibold text-sm uppercase tracking-widest reveal">Testimonials</span>
+      <h2 class="font-display font-black text-4xl lg:text-5xl mt-3 text-gray-900 dark:text-white reveal d1">Our Customers Love Us <span class="leaf">🌿</span></h2>
+    </div>
+
+    <!-- Carousel wrapper -->
+    <div class="relative" id="carousel-wrapper">
+      <div class="overflow-hidden rounded-3xl" id="carousel-container">
+        <div class="carousel-track gap-6 p-2" id="carousel-track" style="width: max-content;">
+
+          <!-- Testimonial 1 -->
+          <div class="glass rounded-3xl p-8 w-80 lg:w-96 flex-shrink-0 shadow-lg">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blush-300 to-blush-400 flex items-center justify-center text-white font-bold text-lg">S</div>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">Sana Sayyed</div>
+                <div class="text-xs text-gray-400">3 reviews · 4 photos</div>
+              </div>
+            </div>
+            <div class="flex gap-1 star text-lg mb-4">★★★★★</div>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm italic">"Good quality clothes available here and huge variety available. Staff is helpful."</p>
+            <div class="mt-4 text-xs text-gray-400">4 years ago</div>
+          </div>
+
+          <!-- Testimonial 2 -->
+          <div class="glass rounded-3xl p-8 w-80 lg:w-96 flex-shrink-0 shadow-lg">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-apple-300 to-apple-500 flex items-center justify-center text-white font-bold text-lg">B</div>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">Baburao Ghorse</div>
+                <div class="text-xs text-gray-400">Verified Customer</div>
+              </div>
+            </div>
+            <div class="flex gap-1 star text-lg mb-4">★★★★★</div>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm italic">"Always a pleasure shopping here. Great range of clothes for the whole family at reasonable prices!"</p>
+            <div class="mt-4 text-xs text-gray-400">5 months ago</div>
+          </div>
+
+          <!-- Testimonial 3 -->
+          <div class="glass rounded-3xl p-8 w-80 lg:w-96 flex-shrink-0 shadow-lg">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-300 to-orange-400 flex items-center justify-center text-white font-bold text-lg">A</div>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">Asif Mulani</div>
+                <div class="text-xs text-gray-400">6 reviews</div>
+              </div>
+            </div>
+            <div class="flex gap-1 star text-lg mb-4">★★★★★</div>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm italic">"Excellent collection for kids — my children always find something they love here. Very good store!"</p>
+            <div class="mt-4 text-xs text-gray-400">4 years ago</div>
+          </div>
+
+          <!-- Testimonial 4 -->
+          <div class="glass rounded-3xl p-8 w-80 lg:w-96 flex-shrink-0 shadow-lg">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-300 to-purple-500 flex items-center justify-center text-white font-bold text-lg">W</div>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">Awaiz Sayyed</div>
+                <div class="text-xs text-gray-400">11 photos</div>
+              </div>
+            </div>
+            <div class="flex gap-1 star text-lg mb-4">★★★★★</div>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm italic">"Such a colourful and well-stocked store! You'll find something for everyone — kids, ladies and men alike."</p>
+            <div class="mt-4 text-xs text-gray-400">4 years ago</div>
+          </div>
+
+          <!-- Testimonial 5 -->
+          <div class="glass rounded-3xl p-8 w-80 lg:w-96 flex-shrink-0 shadow-lg">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-12 h-12 rounded-full bg-gradient-to-br from-teal-300 to-teal-500 flex items-center justify-center text-white font-bold text-lg">M</div>
+              <div>
+                <div class="font-semibold text-gray-900 dark:text-white">Musaib Shaikh</div>
+                <div class="text-xs text-gray-400">3 reviews · 4 photos</div>
+              </div>
+            </div>
+            <div class="flex gap-1 star text-lg mb-4">★★★★★</div>
+            <p class="text-gray-600 dark:text-gray-300 leading-relaxed text-sm italic">"Highly recommend Green Apple Fashion. Great service, lovely staff, and prices that won't break the bank!"</p>
+            <div class="mt-4 text-xs text-gray-400">4 years ago</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Carousel controls -->
+      <div class="flex justify-center gap-4 mt-8">
+        <button id="prev-btn" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-apple-500 hover:text-white transition-all shadow-md text-xl">‹</button>
+        <div class="flex items-center gap-2" id="carousel-dots">
+          <button class="dot w-2.5 h-2.5 rounded-full bg-apple-500 transition-all" data-idx="0"></button>
+          <button class="dot w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600 transition-all" data-idx="1"></button>
+          <button class="dot w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600 transition-all" data-idx="2"></button>
+          <button class="dot w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600 transition-all" data-idx="3"></button>
+          <button class="dot w-2 h-2 rounded-full bg-gray-300 dark:bg-gray-600 transition-all" data-idx="4"></button>
+        </div>
+        <button id="next-btn" class="w-12 h-12 glass rounded-full flex items-center justify-center hover:bg-apple-500 hover:text-white transition-all shadow-md text-xl">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TRUST BADGES
+══════════════════════════════════════ -->
+<section class="py-16 bg-white dark:bg-[#0d1a0d]">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="flex flex-col items-center gap-3 reveal d1">
+        <div class="w-16 h-16 rounded-2xl bg-apple-50 dark:bg-apple-900/30 flex items-center justify-center text-3xl shadow-sm">🏆</div>
+        <span class="text-sm font-semibold text-center text-gray-700 dark:text-gray-200">Quality Assured</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 reveal d2">
+        <div class="w-16 h-16 rounded-2xl bg-blush-50 dark:bg-blush-500/10 flex items-center justify-center text-3xl shadow-sm">💎</div>
+        <span class="text-sm font-semibold text-center text-gray-700 dark:text-gray-200">Premium Brands</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 reveal d3">
+        <div class="w-16 h-16 rounded-2xl bg-apple-50 dark:bg-apple-900/30 flex items-center justify-center text-3xl shadow-sm">🔄</div>
+        <span class="text-sm font-semibold text-center text-gray-700 dark:text-gray-200">Easy Exchange</span>
+      </div>
+      <div class="flex flex-col items-center gap-3 reveal d4">
+        <div class="w-16 h-16 rounded-2xl bg-blush-50 dark:bg-blush-500/10 flex items-center justify-center text-3xl shadow-sm">😊</div>
+        <span class="text-sm font-semibold text-center text-gray-700 dark:text-gray-200">Happy Customers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<section id="contact" class="py-28 bg-cream dark:bg-[#0a1a0a]">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+      <span class="text-blush-500 font-semibold text-sm uppercase tracking-widest reveal">Get in Touch</span>
+      <h2 class="font-display font-black text-4xl lg:text-5xl mt-3 text-gray-900 dark:text-white reveal d1">Visit Us or Drop a Message</h2>
+      <p class="text-gray-500 dark:text-gray-400 mt-4 reveal d2">We'd love to help you find the perfect outfit. Come say hello!</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12">
+      <!-- Contact info -->
+      <div class="reveal-left">
+        <div class="glass rounded-3xl p-8 shadow-xl h-full">
+          <h3 class="font-display font-bold text-2xl mb-8 text-gray-900 dark:text-white">Store Info</h3>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-apple-100 dark:bg-apple-900/40 flex items-center justify-center text-xl flex-shrink-0">📍</div>
+              <div>
+                <div class="font-semibold text-gray-800 dark:text-gray-200 mb-1">Location</div>
+                <div class="text-gray-500 dark:text-gray-400 text-sm">Green Apple Fashion Kids & Ladies Wear, Pune, Maharashtra</div>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-blush-100 dark:bg-blush-500/20 flex items-center justify-center text-xl flex-shrink-0">📞</div>
+              <div>
+                <div class="font-semibold text-gray-800 dark:text-gray-200 mb-1">Call / WhatsApp</div>
+                <a href="tel:+919999999999" class="text-apple-600 dark:text-apple-300 text-sm hover:underline">+91 99999 99999</a>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-apple-100 dark:bg-apple-900/40 flex items-center justify-center text-xl flex-shrink-0">🕐</div>
+              <div>
+                <div class="font-semibold text-gray-800 dark:text-gray-200 mb-1">Opening Hours</div>
+                <div class="text-gray-500 dark:text-gray-400 text-sm">Mon – Sat: 10:00 AM – 8:00 PM<br>Sunday: 11:00 AM – 6:00 PM</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Map placeholder -->
+          <div class="mt-8 h-48 rounded-2xl bg-gradient-to-br from-apple-100 to-apple-200 dark:from-apple-900/40 dark:to-apple-800/30 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(0deg, #2e7d32 0, #2e7d32 1px, transparent 1px, transparent 40px), repeating-linear-gradient(90deg, #2e7d32 0, #2e7d32 1px, transparent 1px, transparent 40px);"></div>
+            <div class="text-center relative z-10">
+              <div class="text-5xl mb-2">🗺️</div>
+              <div class="font-semibold text-apple-700 dark:text-apple-300">Find Us in Pune</div>
+              <a href="https://maps.google.com" target="_blank" class="text-xs text-apple-600 dark:text-apple-400 hover:underline mt-1 block">Open in Google Maps →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact form -->
+      <div class="reveal-right">
+        <form id="contact-form" class="glass rounded-3xl p-8 shadow-xl space-y-5">
+          <h3 class="font-display font-bold text-2xl mb-2 text-gray-900 dark:text-white">Send a Message</h3>
+
+          <div class="form-group">
+            <input type="text" id="name" placeholder=" " class="dark:text-white" required />
+            <label for="name">Your Name</label>
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" placeholder=" " class="dark:text-white" />
+            <label for="phone">Phone Number</label>
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder=" " class="dark:text-white" />
+            <label for="email">Email Address</label>
+          </div>
+          <div class="form-group">
+            <textarea id="message" rows="4" placeholder=" " class="dark:text-white resize-none" required></textarea>
+            <label for="message">Your Message</label>
+          </div>
+
+          <button type="submit" class="cta-btn w-full text-white py-4 rounded-xl font-semibold text-base">
+            <span id="submit-text">Send Message 💬</span>
+          </button>
+
+          <!-- Success message -->
+          <div id="success-msg" class="hidden text-center py-4">
+            <div class="text-4xl mb-2">🎉</div>
+            <div class="font-semibold text-apple-600 dark:text-apple-300">Message sent! We'll get back to you soon.</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer class="bg-apple-900 dark:bg-[#071a07] text-apple-100 py-16">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-3 gap-10 mb-12">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 bg-gradient-to-br from-apple-400 to-apple-500 rounded-2xl flex items-center justify-center text-white font-display font-black text-xl">G</div>
+          <div>
+            <div class="font-display font-bold text-white text-lg">Green Apple Fashion</div>
+            <div class="text-apple-300 text-xs">Kids & Ladies Wear</div>
+          </div>
+        </div>
+        <p class="text-apple-300 text-sm leading-relaxed">Your one-stop garment store in Pune for the whole family — quality clothes, huge variety, happy customers.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-apple-300">
+          <li><a href="#about" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="#collections" class="hover:text-white transition-colors">Collections</a></li>
+          <li><a href="#why-us" class="hover:text-white transition-colors">Why Us</a></li>
+          <li><a href="#testimonials" class="hover:text-white transition-colors">Reviews</a></li>
+          <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center text-lg hover:scale-110 transition-transform" aria-label="Instagram">📸</a>
+          <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center text-lg hover:scale-110 transition-transform" aria-label="Facebook">📘</a>
+          <a href="https://wa.me/919999999999" class="w-10 h-10 glass rounded-xl flex items-center justify-center text-lg hover:scale-110 transition-transform" aria-label="WhatsApp">💬</a>
+        </div>
+        <div class="mt-6">
+          <div class="flex gap-1 text-yellow-400 text-lg">★★★★★</div>
+          <div class="text-apple-300 text-sm mt-1">Rated 5/5 on Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-apple-700 pt-6 text-center text-apple-400 text-sm">
+      © 2025 Green Apple Fashion Kids & Ladies Wear. All rights reserved. Made with 💚 in Pune.
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     FLOATING WHATSAPP BUTTON
+══════════════════════════════════════ -->
+<a href="https://wa.me/919999999999?text=Hi!%20I%20saw%20your%20website%20and%20wanted%20to%20know%20more%20about%20your%20garments."
+   target="_blank"
+   class="wa-btn fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full flex items-center justify-center text-white text-2xl"
+   style="background: #25d366;"
+   aria-label="Chat on WhatsApp">
+  💬
+</a>
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+  // ── Dark mode ──
+  const root = document.documentElement;
+  const toggle = document.getElementById('theme-toggle');
+  if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    root.classList.add('dark');
+  }
+  toggle.addEventListener('click', () => {
+    root.classList.toggle('dark');
+    localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+  });
+
+  // ── Navbar shrink on scroll ──
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) { navbar.classList.add('scrolled'); }
+    else { navbar.classList.remove('scrolled'); }
+  });
+
+  // ── Mobile menu ──
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuOverlay = document.getElementById('menu-overlay');
+  function openMenu() {
+    mobileMenu.classList.add('open');
+    menuOverlay.classList.add('open');
+  }
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    menuOverlay.classList.remove('open');
+  }
+  menuBtn.addEventListener('click', openMenu);
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // ── Animated counters ──
+  const counters = document.querySelectorAll('[data-target]');
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = target >= 1000 ? '+' : (target === 4 ? '+' : '+');
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current + suffix;
+        if (current >= target) clearInterval(timer);
+      }, 20);
+      counterObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObs.observe(c));
+
+  // ── Tilt effect ──
+  document.querySelectorAll('.tilt-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) scale(1.02)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // ── Testimonial carousel ──
+  const track = document.getElementById('carousel-track');
+  const dots = document.querySelectorAll('.dot');
+  let currentSlide = 0;
+  let autoPlay;
+  let startX = 0;
+  let isDragging = false;
+  let dragStarted = false;
+
+  function getCardWidth() {
+    const card = track.children[0];
+    if (!card) return 360;
+    return card.offsetWidth + 24; // card width + gap
+  }
+
+  function goToSlide(idx) {
+    const total = track.children.length;
+    currentSlide = (idx + total) % total;
+    track.style.transform = `translateX(-${currentSlide * getCardWidth()}px)`;
+    dots.forEach((d, i) => {
+      d.classList.toggle('bg-apple-500', i === currentSlide);
+      d.classList.toggle('w-2.5', i === currentSlide);
+      d.classList.toggle('h-2.5', i === currentSlide);
+      d.classList.toggle('bg-gray-300', i !== currentSlide);
+      d.classList.toggle('dark:bg-gray-600', i !== currentSlide);
+      d.classList.toggle('w-2', i !== currentSlide);
+      d.classList.toggle('h-2', i !== currentSlide);
+    });
+  }
+
+  function startAuto() { autoPlay = setInterval(() => goToSlide(currentSlide + 1), 4000); }
+  function stopAuto() { clearInterval(autoPlay); }
+
+  document.getElementById('next-btn').addEventListener('click', () => { goToSlide(currentSlide + 1); stopAuto(); startAuto(); });
+  document.getElementById('prev-btn').addEventListener('click', () => { goToSlide(currentSlide - 1); stopAuto(); startAuto(); });
+
+  dots.forEach(d => d.addEventListener('click', () => { goToSlide(parseInt(d.dataset.idx)); stopAuto(); startAuto(); }));
+
+  // Drag / swipe
+  track.addEventListener('mousedown', (e) => { isDragging = true; startX = e.clientX; stopAuto(); });
+  track.addEventListener('mousemove', (e) => { if (isDragging) dragStarted = true; });
+  track.addEventListener('mouseup', (e) => {
+    if (isDragging) {
+      const diff = e.clientX - startX;
+      if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff < 0 ? 1 : -1));
+      isDragging = false; dragStarted = false; startAuto();
+    }
+  });
+  track.addEventListener('mouseleave', () => { isDragging = false; dragStarted = false; });
+
+  track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    const diff = e.changedTouches[0].clientX - startX;
+    if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff < 0 ? 1 : -1));
+    startAuto();
+  }, { passive: true });
+
+  // Pause on hover
+  document.getElementById('carousel-wrapper').addEventListener('mouseenter', stopAuto);
+  document.getElementById('carousel-wrapper').addEventListener('mouseleave', startAuto);
+
+  startAuto();
+
+  // ── Contact form ──
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-text');
+    btn.textContent = 'Sending…';
+    setTimeout(() => {
+      document.getElementById('success-msg').classList.remove('hidden');
+      btn.closest('button').style.display = 'none';
+      this.querySelectorAll('input, textarea').forEach(el => el.value = '');
+    }, 1000);
+  });
+</script>
+</body>
+</html>
